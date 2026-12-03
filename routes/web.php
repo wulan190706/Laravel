@@ -29,9 +29,18 @@ Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 //memasukan data dari form yang diisikan ke dalam database 
 Route::post('/product', [ProductController::class, 'store']);
 
+//menampilkan halaman detail produk berdasarkan id
+Route::get('/product/{id}', [ProductController::class, 'show']);
+
+//menampilkan halaman form edit produk berdasarkan id
+Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
+
+//mengupdate data produk berdasarkan id
+Route::put('/product/{id}', [ProductController::class, 'update']);
+
 //menghapus data produk berdasarkan id
 Route::delete('/product/{id}', [ProductController::class, 'destroy']);
 
-//menampilkan data kategori dari database
-Route::get('/category', [CategoryController::class, 'index']);
+//menampilkan dan mengelola resource kategori produk
+Route::resource('/category', CategoryController::class);
 

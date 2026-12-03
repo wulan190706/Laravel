@@ -40,9 +40,10 @@
                     <td>{{ $item->desc_product }}</td>
                     <td>
                         <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $item->id_product }}">
-                            Delete
+                            Hapus
                         </button>
-                        <button type="button" class="btn btn-warning">Edit</button>
+                        <a href="/product/{{ $item->id_product }}/edit" class="btn btn-warning">Edit</a>
+                        <a href="/product/{{ $item->id_product }}" class="btn btn-info">Detail</a>
                     </td>
                 </tr>
                 @empty
@@ -63,7 +64,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteModalLabel{{ $item->id_product }}">Konfirmasi Hapus</h5>
+                <h5 class="modal-title" id="deleteModalLabel{{ $item->id_product }}">KONFIRMASI ULANG !!!</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
